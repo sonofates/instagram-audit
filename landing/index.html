@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0c" />
+    <meta
+      name="description"
+      content="Launch Following Audit locally from Instagram with one reviewed, copyable code snippet."
+    />
+    <title>Following Audit | Safe local launcher</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Following Audit home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 3 5 6v5c0 4.7 2.9 8.1 7 10 4.1-1.9 7-5.3 7-10V6l-7-3Z" />
+            <path d="m9.5 12 1.7 1.7 3.7-4" />
+          </svg>
+        </span>
+        <span>Following Audit</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#how">How it works</a>
+        <a href="https://github.com/sonofates/instagram-audit" target="_blank" rel="noreferrer"
+          >Source</a
+        >
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Local browser tool</p>
+          <h1 id="hero-title">Audit who<br />follows you<br />back.</h1>
+          <p class="hero-lede">
+            Open Instagram, copy one reviewed snippet, and run the audit in your own browser.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button primary"
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open Instagram
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+            <a class="button secondary" href="#launcher">View the code</a>
+          </div>
+        </div>
+
+        <figure class="product-frame">
+          <img
+            src="./desktop-activity.png"
+            width="1440"
+            height="1000"
+            alt="Following Audit interface showing a completed operation and verified result"
+          />
+          <figcaption>Local preview with synthetic accounts</figcaption>
+        </figure>
+      </section>
+
+      <section class="launcher" id="launcher" aria-labelledby="launcher-title">
+        <div class="launcher-heading">
+          <div>
+            <p class="eyebrow">Desktop setup</p>
+            <h2 id="launcher-title">Copy the launcher code</h2>
+          </div>
+          <p>The button copies the complete audited production build, not a remote loader.</p>
+        </div>
+
+        <div class="launch-strip">
+          <div class="code-meta">
+            <span>Browser console</span>
+            <span id="copy-status" role="status" aria-live="polite">Ready to copy</span>
+          </div>
+          <div class="code-row">
+            <code id="launcher-code"
+              >(()=&gt;{"use strict";/* complete production build copied on click */...})()</code
+            >
+            <button class="copy-button" type="button" id="copy-code">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="10" height="10" rx="2" />
+                <path d="M15 9V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+              </svg>
+              <span>Copy code</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="safety-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 5 6v5c0 4.7 2.9 8.1 7 10 4.1-1.9 7-5.3 7-10V6l-7-3Z" />
+            <path d="M12 8v5M12 16h.01" />
+          </svg>
+          <p>
+            <strong>Read before pasting.</strong>
+            Browser consoles warn against unknown code for good reason. The button copies the exact
+            public <code>app.js</code> artifact built from the linked source. Review it first and
+            never paste code from an untrusted fork.
+          </p>
+        </div>
+      </section>
+
+      <section class="steps" id="how" aria-labelledby="steps-title">
+        <div class="steps-heading">
+          <p class="eyebrow">Run it locally</p>
+          <h2 id="steps-title">Three deliberate steps</h2>
+        </div>
+        <ol>
+          <li>
+            <span class="step-number">1</span>
+            <div>
+              <h3>Open Instagram</h3>
+              <p>Sign in normally on a desktop browser and stay on instagram.com.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <div>
+              <h3>Open the console</h3>
+              <p>Use DevTools, choose Console, then inspect the copied snippet before pasting.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <div>
+              <h3>Paste and run</h3>
+              <p>
+                The interface opens over Instagram. Scan first; destructive actions still require
+                selection and confirmation.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="limits" aria-labelledby="limits-title">
+        <div>
+          <p class="eyebrow">Know the boundary</p>
+          <h2 id="limits-title">The safety checks stay visible.</h2>
+        </div>
+        <dl>
+          <div>
+            <dt>Unknown relationship</dt>
+            <dd>Never becomes an unfollow candidate</dd>
+          </div>
+          <div>
+            <dt>Whitelist</dt>
+            <dd>Checked again before destructive work</dd>
+          </div>
+          <div>
+            <dt>Instagram restriction</dt>
+            <dd>Stops the workflow immediately</dd>
+          </div>
+          <div>
+            <dt>Failed request</dt>
+            <dd>Never reported as a success</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Instagram’s private web APIs may change. Automated activity can trigger restrictions at any
+        speed.
+      </p>
+      <a href="https://github.com/sonofates/instagram-audit" target="_blank" rel="noreferrer"
+        >Review the source on GitHub</a
+      >
+    </footer>
+    <script src="./site.js"></script>
+  </body>
+</html>

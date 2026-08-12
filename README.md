@@ -2,6 +2,8 @@
 
 A local-first, safety-focused TypeScript/React application for reviewing the accounts an Instagram user follows, identifying confirmed non-followers, maintaining a persistent whitelist, exporting audit data, and optionally sending individually confirmed unfollow requests.
 
+**Public launcher:** [sonofates.github.io/instagram-audit](https://sonofates.github.io/instagram-audit/). It provides an Instagram shortcut, reviewed copyable launcher code, setup steps, and the project’s safety boundaries.
+
 The project was rebuilt from behavioral requirements rather than from bundled source. It intentionally treats unknown relationship data as **unknown**, stops on Instagram protection signals, and never reports an unfollow as successful unless the response explicitly confirms both `status: "ok"` and `friendship_status.following: false`.
 
 > **Important:** Instagram’s private web APIs can change without notice. Automated actions may violate Instagram policies or trigger challenges, rate limits, temporary blocks, or account restrictions regardless of request pacing. This tool cannot guarantee account safety.

@@ -40,3 +40,7 @@ The workflow rail makes state transitions visible at all times. It is the produc
 ## Anti-patterns
 
 No glass cards, gradients, fake charts, fake account telemetry, decorative labels, pill buttons, or generic three-card layouts. Preview accounts must remain clearly synthetic and localhost-only.
+
+## Public launcher landing
+
+The launcher extends the same dark surface ladder into a calmer marketing page. Its signature interaction is a stateful code-launch strip, paired with a real product capture rather than a fabricated dashboard. The page explains self-XSS risk plainly and never hides the source behind the copy action.
