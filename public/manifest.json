@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Following Audit — Local",
+  "version": "1.0.0",
+  "description": "A local-first, safety-focused Instagram following audit interface.",
+  "permissions": [],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["assets/app.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
