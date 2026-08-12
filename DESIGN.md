@@ -17,7 +17,7 @@ This is a trust-first operational tool, not a marketing dashboard. The interface
 - Green, amber, and red are semantic only.
 - Hairline borders carry depth; tinted shadows separate the progress panel and modals.
 - System sans typography with compact metrics and strong numeric alignment.
-- Corners remain 6–13px except semantic count pills.
+- Corners remain 6-13px except semantic count pills.
 
 ## Signature interaction
 
@@ -43,4 +43,6 @@ No glass cards, fake charts, fake account telemetry, decorative labels, pill but
 
 ## Public launcher landing
 
-The launcher extends the same cool light surface ladder into a calmer marketing page. Its signature interaction is a stateful code-launch strip, paired with a real product capture rather than a fabricated dashboard. The page explains self-XSS risk plainly and never hides the source behind the copy action.
+The launcher extends the same cool light surface ladder into a calmer marketing page. Its signature interaction is a stateful code-launch strip inside a four-part beginner path, paired with a real product capture rather than a fabricated dashboard. The page explains the browser console in plain language, shows Mac and Windows shortcuts, explains self-XSS risk, and never hides the source behind the copy action.
+
+The landing detects Turkish browser preferences and otherwise defaults to English. A persistent TR/EN control lets visitors override the automatic choice, and the selection is remembered locally. Translation includes metadata, image alternatives, control labels, dynamic copy states, and navigation landmarks.

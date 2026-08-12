@@ -6,14 +6,19 @@
     <meta name="theme-color" content="#f3f4fa" />
     <meta
       name="description"
-      content="Launch Following Audit locally from Instagram with one reviewed, copyable code snippet."
+      content="See who does not follow you back with a local Instagram audit that runs in your browser."
     />
-    <title>Following Audit | Safe local launcher</title>
+    <title>Following Audit | Local Instagram audit</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Following Audit home">
+      <a
+        class="brand"
+        href="#top"
+        aria-label="Following Audit home"
+        data-i18n-aria-label="brandHome"
+      >
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" role="img">
             <path d="M12 3 5 6v5c0 4.7 2.9 8.1 7 10 4.1-1.9 7-5.3 7-10V6l-7-3Z" />
@@ -22,21 +27,35 @@
         </span>
         <span>Following Audit</span>
       </a>
-      <nav aria-label="Primary navigation">
-        <a href="#how">How it works</a>
-        <a href="https://github.com/sonofates/instagram-audit" target="_blank" rel="noreferrer"
+      <nav aria-label="Primary navigation" data-i18n-aria-label="primaryNavigation">
+        <a href="#how" data-i18n="navHow">How it works</a>
+        <a
+          href="https://github.com/sonofates/instagram-audit"
+          target="_blank"
+          rel="noreferrer"
+          data-i18n="navSource"
           >Source</a
         >
+        <div
+          class="language-switcher"
+          role="group"
+          aria-label="Language"
+          data-i18n-aria-label="language"
+        >
+          <button type="button" data-language="tr" aria-pressed="false">TR</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+        </div>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">Local browser tool</p>
-          <h1 id="hero-title">Audit who<br />follows you<br />back.</h1>
-          <p class="hero-lede">
-            Open Instagram, copy one reviewed snippet, and run the audit in your own browser.
+          <p class="eyebrow" data-i18n="heroEyebrow">Runs in your browser</p>
+          <h1 id="hero-title" data-i18n="heroTitle">See who does not follow you back.</h1>
+          <p class="hero-lede" data-i18n="heroLede">
+            Open Instagram, copy the code, and run the audit in your own browser.
           </p>
           <div class="hero-actions">
             <a
@@ -45,10 +64,10 @@
               target="_blank"
               rel="noreferrer"
             >
-              Open Instagram
+              <span data-i18n="openInstagram">Open Instagram</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
             </a>
-            <a class="button secondary" href="#launcher">View the code</a>
+            <a class="button secondary" href="#how" data-i18n="showMeHow">Show me how</a>
           </div>
         </div>
 
@@ -57,39 +76,116 @@
             src="./desktop-activity-light.png"
             width="1440"
             height="1000"
-            alt="Following Audit interface showing large profile photos in completed scan results"
+            alt="Following Audit interface showing profile photos in completed scan results"
+            data-i18n-alt="productAlt"
           />
-          <figcaption>Local preview with synthetic accounts</figcaption>
+          <figcaption data-i18n="productCaption">Local preview with synthetic accounts</figcaption>
         </figure>
       </section>
 
-      <section class="launcher" id="launcher" aria-labelledby="launcher-title">
-        <div class="launcher-heading">
-          <div>
-            <p class="eyebrow">Desktop setup</p>
-            <h2 id="launcher-title">Copy the launcher code</h2>
-          </div>
-          <p>The button copies the complete audited production build, not a remote loader.</p>
+      <section class="steps" id="how" aria-labelledby="steps-title">
+        <div class="steps-heading">
+          <p class="eyebrow" data-i18n="stepsEyebrow">No technical knowledge needed</p>
+          <h2 id="steps-title" data-i18n="stepsTitle">Start in four simple steps.</h2>
+          <p class="steps-intro" data-i18n="stepsIntro">
+            The console is just your browser's command box. Follow these steps in order.
+          </p>
         </div>
 
-        <div class="launch-strip">
-          <div class="code-meta">
-            <span>Browser console</span>
-            <span id="copy-status" role="status" aria-live="polite">Ready to copy</span>
-          </div>
-          <div class="code-row">
-            <code id="launcher-code"
-              >(()=&gt;{"use strict";/* complete production build copied on click */...})()</code
-            >
-            <button class="copy-button" type="button" id="copy-code">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="9" y="9" width="10" height="10" rx="2" />
-                <path d="M15 9V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
-              </svg>
-              <span>Copy code</span>
-            </button>
-          </div>
-        </div>
+        <ol>
+          <li>
+            <span class="step-number">1</span>
+            <div>
+              <h3 data-i18n="stepOpenTitle">Open Instagram</h3>
+              <p data-i18n="stepOpenBody">
+                Use the button above and sign in normally. Keep the Instagram tab open.
+              </p>
+            </div>
+          </li>
+
+          <li class="copy-step">
+            <span class="step-number">2</span>
+            <div>
+              <h3 data-i18n="stepCopyTitle">Copy the code</h3>
+              <p data-i18n="stepCopyBody">
+                Click the button below. It copies the complete open-source app.
+              </p>
+
+              <div class="launch-strip" id="launcher">
+                <div class="code-meta">
+                  <span data-i18n="consoleLabel">Browser console code</span>
+                  <span id="copy-status" role="status" aria-live="polite" data-i18n="copyReady"
+                    >Ready to copy</span
+                  >
+                </div>
+                <div class="code-row">
+                  <code id="launcher-code"
+                    >(()=&gt;{"use strict";/* complete production build copied on click
+                    */...})()</code
+                  >
+                  <button class="copy-button" type="button" id="copy-code">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="10" height="10" rx="2" />
+                      <path d="M15 9V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                    </svg>
+                    <span data-i18n="copyCode">Copy code</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <span class="step-number">3</span>
+            <div>
+              <h3 data-i18n="stepConsoleTitle">Open the Console on Instagram</h3>
+              <p data-i18n="stepConsoleBody">
+                Return to Instagram, then use the shortcut for your computer. A panel named Console
+                will open.
+              </p>
+              <div
+                class="shortcut-grid"
+                aria-label="Console keyboard shortcuts"
+                data-i18n-aria-label="shortcutLabel"
+              >
+                <div>
+                  <span>Mac</span>
+                  <kbd>⌥ Option</kbd><span class="plus">+</span><kbd>⌘ Command</kbd
+                  ><span class="plus">+</span><kbd>J</kbd>
+                </div>
+                <div>
+                  <span>Windows / Linux</span>
+                  <kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd
+                  ><span class="plus">+</span><kbd>J</kbd>
+                </div>
+              </div>
+              <p class="menu-path" data-i18n="menuPath">
+                Shortcut not working? In Chrome, open Menu > More tools > Developer tools > Console.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <span class="step-number">4</span>
+            <div>
+              <h3 data-i18n="stepRunTitle">Paste, press Enter, then scan</h3>
+              <p data-i18n="stepRunBody">
+                Click next to the > symbol, paste with Command+V or Ctrl+V, and press Enter. The
+                audit opens inside Instagram. Choose Start scan.
+              </p>
+              <div
+                class="console-sequence"
+                aria-label="Paste code and press Enter"
+                data-i18n-aria-label="pasteSequence"
+              >
+                <span aria-hidden="true">&gt;</span>
+                <kbd data-i18n="pasteKey">Command+V or Ctrl+V</kbd>
+                <span aria-hidden="true">→</span>
+                <kbd>Enter</kbd>
+              </div>
+            </div>
+          </li>
+        </ol>
 
         <div class="safety-note">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -97,79 +193,52 @@
             <path d="M12 8v5M12 16h.01" />
           </svg>
           <p>
-            <strong>Read before pasting.</strong>
-            Browser consoles warn against unknown code for good reason. The button copies the exact
-            public <code>app.js</code> artifact built from the linked source. Review it first and
-            never paste code from an untrusted fork.
+            <strong data-i18n="safetyTitle">A browser warning may appear.</strong>
+            <span data-i18n="safetyBody">
+              This protects you from unknown code. Read the warning and only continue if you trust
+              this public source. The copied file is the exact app.js built from the linked GitHub
+              repository.
+            </span>
           </p>
         </div>
       </section>
 
-      <section class="steps" id="how" aria-labelledby="steps-title">
-        <div class="steps-heading">
-          <p class="eyebrow">Run it locally</p>
-          <h2 id="steps-title">Three deliberate steps</h2>
-        </div>
-        <ol>
-          <li>
-            <span class="step-number">1</span>
-            <div>
-              <h3>Open Instagram</h3>
-              <p>Sign in normally on a desktop browser and stay on instagram.com.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-number">2</span>
-            <div>
-              <h3>Open the console</h3>
-              <p>Use DevTools, choose Console, then inspect the copied snippet before pasting.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-number">3</span>
-            <div>
-              <h3>Paste and run</h3>
-              <p>
-                The interface opens over Instagram. Scan first; destructive actions still require
-                selection and confirmation.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
       <section class="limits" aria-labelledby="limits-title">
         <div>
-          <p class="eyebrow">Know the boundary</p>
-          <h2 id="limits-title">The safety checks stay visible.</h2>
+          <p class="eyebrow" data-i18n="limitsEyebrow">Safety remains visible</p>
+          <h2 id="limits-title" data-i18n="limitsTitle">Nothing happens behind your back.</h2>
         </div>
         <dl>
           <div>
-            <dt>Unknown relationship</dt>
-            <dd>Never becomes an unfollow candidate</dd>
+            <dt data-i18n="unknownTitle">Unknown relationship</dt>
+            <dd data-i18n="unknownBody">Never becomes an unfollow candidate</dd>
           </div>
           <div>
-            <dt>Whitelist</dt>
-            <dd>Checked again before destructive work</dd>
+            <dt data-i18n="whitelistTitle">Whitelist</dt>
+            <dd data-i18n="whitelistBody">Checked again before destructive work</dd>
           </div>
           <div>
-            <dt>Instagram restriction</dt>
-            <dd>Stops the workflow immediately</dd>
+            <dt data-i18n="restrictionTitle">Instagram restriction</dt>
+            <dd data-i18n="restrictionBody">Stops the workflow immediately</dd>
           </div>
           <div>
-            <dt>Failed request</dt>
-            <dd>Never reported as a success</dd>
+            <dt data-i18n="failureTitle">Failed request</dt>
+            <dd data-i18n="failureBody">Never reported as a success</dd>
           </div>
         </dl>
       </section>
     </main>
 
     <footer>
-      <p>
-        Instagram’s private web APIs may change. Automated activity can trigger restrictions at any
+      <p data-i18n="footerWarning">
+        Instagram's private web APIs may change. Automated activity can trigger restrictions at any
         speed.
       </p>
-      <a href="https://github.com/sonofates/instagram-audit" target="_blank" rel="noreferrer"
+      <a
+        href="https://github.com/sonofates/instagram-audit"
+        target="_blank"
+        rel="noreferrer"
+        data-i18n="reviewSource"
         >Review the source on GitHub</a
       >
     </footer>
