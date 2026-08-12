@@ -45,7 +45,6 @@ function ProfileAvatar({ user }: { user: InstagramUser }) {
         <img
           src={user.profilePictureUrl}
           alt={`${user.username} profile photo`}
-          referrerPolicy="no-referrer"
           onError={() => setImageFailed(true)}
         />
       ) : (

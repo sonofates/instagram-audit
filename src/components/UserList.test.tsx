@@ -24,6 +24,9 @@ describe('UserList profile photos', () => {
       'src',
       'https://example.com/a.jpg',
     );
+    expect(screen.getByRole('img', { name: 'user1 profile photo' })).not.toHaveAttribute(
+      'referrerpolicy',
+    );
   });
 
   it('falls back to initials when a remote profile photo fails', () => {

@@ -8,6 +8,19 @@ function relationshipFromNode(node: Record<string, unknown>): Relationship {
   return node.follows_viewer ? 'follows_you' : 'not_following_you';
 }
 
+function profilePictureFromNode(node: Record<string, unknown>): string | null {
+  if (isNonEmptyString(node.profile_pic_url)) return node.profile_pic_url;
+  if (isRecord(node.reel) && isRecord(node.reel.owner)) {
+    const nestedUrl = node.reel.owner.profile_pic_url;
+    if (isNonEmptyString(nestedUrl)) return nestedUrl;
+  }
+  if (isRecord(node.hd_profile_pic_url_info)) {
+    const hdUrl = node.hd_profile_pic_url_info.url;
+    if (isNonEmptyString(hdUrl)) return hdUrl;
+  }
+  return null;
+}
+
 export function parseInstagramUser(value: unknown): InstagramUser {
   if (!isRecord(value) || !isNonEmptyString(value.id) || !isNonEmptyString(value.username)) {
     throw new ApiError("Instagram's account data no longer matches the expected format.", {
@@ -19,7 +32,7 @@ export function parseInstagramUser(value: unknown): InstagramUser {
     id: value.id,
     username: value.username,
     fullName: typeof value.full_name === 'string' ? value.full_name : '',
-    profilePictureUrl: typeof value.profile_pic_url === 'string' ? value.profile_pic_url : null,
+    profilePictureUrl: profilePictureFromNode(value),
     isPrivate: typeof value.is_private === 'boolean' ? value.is_private : false,
     isVerified: typeof value.is_verified === 'boolean' ? value.is_verified : false,
     relationship: relationshipFromNode(value),

@@ -26,6 +26,23 @@ describe('Instagram response parsers', () => {
     ).toBe('https://cdninstagram.example/avatar.jpg');
   });
 
+  it('recovers the profile photo from nested Instagram payload variants', () => {
+    expect(
+      parseInstagramUser({
+        id: '2',
+        username: 'two',
+        reel: { owner: { profile_pic_url: 'https://cdninstagram.example/nested.jpg' } },
+      }).profilePictureUrl,
+    ).toBe('https://cdninstagram.example/nested.jpg');
+    expect(
+      parseInstagramUser({
+        id: '3',
+        username: 'three',
+        hd_profile_pic_url_info: { url: 'https://cdninstagram.example/hd.jpg' },
+      }).profilePictureUrl,
+    ).toBe('https://cdninstagram.example/hd.jpg');
+  });
+
   it('rejects malformed user and pagination contracts', () => {
     expect(() => parseInstagramUser({ username: 'missing-id' })).toThrow(ApiError);
     expect(() =>
