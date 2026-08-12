@@ -1,18 +1,18 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --canvas: #090a0c;
-  --surface: #101216;
-  --surface-raised: #171a20;
-  --line: #272b33;
-  --line-strong: #3a404c;
-  --ink: #f4f6f8;
-  --muted: #a0a7b2;
-  --subtle: #747c88;
-  --accent: #7b82e8;
-  --accent-light: #aeb3ff;
-  --success: #69c79a;
-  --warning: #e8b15c;
+  --canvas: #f3f4fa;
+  --surface: #fbfcff;
+  --surface-raised: #edf0f8;
+  --line: #d8dce8;
+  --line-strong: #bfc5d6;
+  --ink: #191c27;
+  --muted: #5d6577;
+  --subtle: #7d8596;
+  --accent: #666dd6;
+  --accent-light: #4f56ba;
+  --success: #27865f;
+  --warning: #9a6519;
   background: var(--canvas);
   color: var(--ink);
   font-synthesis: none;
@@ -29,7 +29,9 @@ body {
   min-width: 320px;
   max-width: 100vw;
   overflow-x: hidden;
-  background: var(--canvas);
+  background:
+    radial-gradient(circle at 82% 2%, rgb(218 221 255 / 0.82), transparent 34%),
+    linear-gradient(135deg, #fbfcff 0%, #f3f4fa 52%, #e9ecf5 100%);
   color: var(--ink);
 }
 a {
@@ -62,8 +64,8 @@ svg {
   justify-content: space-between;
   height: 68px;
   padding: 0 clamp(20px, 4vw, 64px);
-  border-bottom: 1px solid rgb(39 43 51 / 0.75);
-  background: rgb(9 10 12 / 0.9);
+  border-bottom: 1px solid rgb(205 210 224 / 0.86);
+  background: rgb(250 251 255 / 0.84);
   backdrop-filter: blur(18px);
 }
 .brand {
@@ -79,10 +81,10 @@ svg {
   place-items: center;
   width: 32px;
   height: 32px;
-  border: 1px solid #404680;
+  border: 1px solid #b8bce7;
   border-radius: 8px;
   color: var(--accent-light);
-  background: #181a2d;
+  background: #e9eaff;
 }
 .brand-mark svg {
   width: 18px;
@@ -164,11 +166,11 @@ main {
   transform: translateY(-1px);
 }
 .button.primary {
-  color: white;
+  color: #fff;
   background: var(--accent);
 }
 .button.primary:hover {
-  background: #9298ee;
+  background: #555cc4;
 }
 .button.secondary {
   border-color: var(--line);
@@ -186,15 +188,15 @@ main {
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #0d0f12;
-  box-shadow: 0 40px 110px rgb(0 0 0 / 0.5);
+  background: #f9faff;
+  box-shadow: 0 38px 100px rgb(65 72 111 / 0.22);
   transform: rotate(1.4deg);
 }
 .product-frame::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.09);
+  border-top: 1px solid rgb(255 255 255 / 0.8);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -213,7 +215,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--muted);
-  background: rgb(9 10 12 / 0.9);
+  background: rgb(250 251 255 / 0.92);
   font-size: 11px;
 }
 
@@ -252,7 +254,7 @@ main {
   border: 1px solid var(--line-strong);
   border-radius: 14px;
   background: var(--surface);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 0.3);
+  box-shadow: 0 22px 64px rgb(65 72 111 / 0.14);
 }
 .code-meta {
   display: flex;
@@ -274,7 +276,7 @@ main {
 .code-row code {
   overflow: auto;
   padding: 25px;
-  color: #cdd1ff;
+  color: #454ca8;
   font:
     13px/1.65 ui-monospace,
     SFMono-Regular,
@@ -289,10 +291,10 @@ main {
   gap: 8px;
   min-width: 146px;
   margin: 12px;
-  border: 1px solid #434981;
+  border: 1px solid #5b62c7;
   border-radius: 9px;
-  color: white;
-  background: #242849;
+  color: #fff;
+  background: #666dd6;
   cursor: pointer;
   font:
     650 13px/1 -apple-system,
@@ -301,7 +303,7 @@ main {
     sans-serif;
 }
 .copy-button:hover {
-  background: #303563;
+  background: #555cc4;
 }
 .copy-button svg {
   width: 16px;
@@ -326,7 +328,7 @@ main {
   line-height: 1.6;
 }
 .safety-note strong {
-  color: #ecc987;
+  color: #815616;
 }
 
 .steps {

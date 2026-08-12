@@ -16,6 +16,16 @@ describe('Instagram response parsers', () => {
     );
   });
 
+  it('preserves profile photos from Instagram account nodes', () => {
+    expect(
+      parseInstagramUser({
+        id: '1',
+        username: 'one',
+        profile_pic_url: 'https://cdninstagram.example/avatar.jpg',
+      }).profilePictureUrl,
+    ).toBe('https://cdninstagram.example/avatar.jpg');
+  });
+
   it('rejects malformed user and pagination contracts', () => {
     expect(() => parseInstagramUser({ username: 'missing-id' })).toThrow(ApiError);
     expect(() =>

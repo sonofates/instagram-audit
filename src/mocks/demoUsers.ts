@@ -32,7 +32,7 @@ export const DEMO_USERS: InstagramUser[] = names.map(([username, fullName], inde
   id: String(index + 1),
   username,
   fullName,
-  profilePictureUrl: null,
+  profilePictureUrl: `demo-avatar:${index}`,
   isPrivate: index % 4 === 1,
   isVerified: index % 9 === 0,
   relationship: index % 7 === 2 ? 'unknown' : index % 3 === 2 ? 'follows_you' : 'not_following_you',

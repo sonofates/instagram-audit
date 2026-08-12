@@ -64,7 +64,7 @@ export function ProgressPanel({ state, results }: { state: ScanState; results: U
         </div>
         <div>
           <dt>Expected</dt>
-          <dd>{state.progress.expectedAccounts ?? '—'}</dd>
+          <dd>{state.progress.expectedAccounts ?? '-'}</dd>
         </div>
       </dl>
     </section>

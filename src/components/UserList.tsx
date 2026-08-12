@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BadgeCheck, Lock, ShieldCheck, UserMinus } from 'lucide-react';
 import type { InstagramUser, ScanStatus } from '../types/domain';
 
@@ -17,6 +18,41 @@ function initials(user: InstagramUser): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join('');
+}
+
+function ProfileAvatar({ user }: { user: InstagramUser }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const demoMatch = user.profilePictureUrl?.match(/^demo-avatar:(\d+)$/);
+
+  if (demoMatch) {
+    const index = Number(demoMatch[1]);
+    const column = index % 5;
+    const row = Math.floor(index / 5);
+    return (
+      <span className="avatar" aria-label={`${user.username} demo profile photo`}>
+        <span
+          className="demo-avatar"
+          aria-hidden="true"
+          style={{ backgroundPosition: `${column * 25}% ${row * 25}%` }}
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span className="avatar">
+      {user.profilePictureUrl && !imageFailed ? (
+        <img
+          src={user.profilePictureUrl}
+          alt={`${user.username} profile photo`}
+          referrerPolicy="no-referrer"
+          onError={() => setImageFailed(true)}
+        />
+      ) : (
+        <span aria-hidden="true">{initials(user)}</span>
+      )}
+    </span>
+  );
 }
 
 export function UserList({
@@ -52,9 +88,7 @@ export function UserList({
                 onChange={() => onToggle(user)}
                 aria-label={`Select ${user.username}`}
               />
-              <span className="avatar" aria-hidden="true">
-                {initials(user)}
-              </span>
+              <ProfileAvatar user={user} />
               <span className="identity">
                 <strong>
                   @{user.username}
@@ -68,7 +102,7 @@ export function UserList({
                 ? 'Not following you'
                 : user.relationship === 'follows_you'
                   ? 'Follows you'
-                  : 'Unknown — protected'}
+                  : 'Unknown - protected'}
             </span>
             {user.isPrivate && (
               <Lock className="privacy-icon" size={14} aria-label="Private account" />

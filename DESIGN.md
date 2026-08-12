@@ -12,10 +12,10 @@ This is a trust-first operational tool, not a marketing dashboard. The interface
 
 ## Visual system
 
-- Near-black canvas with a four-step neutral surface ladder.
+- Cool off-white canvas with a pale gray/lavender surface ladder and restrained directional gradients.
 - Lavender is reserved for primary action, focus, and active workflow state.
 - Green, amber, and red are semantic only.
-- Hairline borders carry depth; large shadows are reserved for modal separation.
+- Hairline borders carry depth; tinted shadows separate the progress panel and modals.
 - System sans typography with compact metrics and strong numeric alignment.
 - Corners remain 6–13px except semantic count pills.
 
@@ -33,14 +33,14 @@ The workflow rail makes state transitions visible at all times. It is the produc
 
 ## Responsive rules
 
-- Desktop uses a persistent workflow sidebar and wide account rows.
+- Desktop uses a persistent workflow sidebar and wide account rows with 54px profile photos.
 - Tablet moves the workflow to a horizontal rail.
 - Mobile preserves identity, relationship, whitelist action, selection count, and destructive confirmation without horizontal clipping.
 
 ## Anti-patterns
 
-No glass cards, gradients, fake charts, fake account telemetry, decorative labels, pill buttons, or generic three-card layouts. Preview accounts must remain clearly synthetic and localhost-only.
+No glass cards, fake charts, fake account telemetry, decorative labels, pill buttons, or generic three-card layouts. Gradients stay low-contrast and structural rather than decorative. Preview accounts and their generated avatar sprite remain clearly synthetic and localhost-only.
 
 ## Public launcher landing
 
-The launcher extends the same dark surface ladder into a calmer marketing page. Its signature interaction is a stateful code-launch strip, paired with a real product capture rather than a fabricated dashboard. The page explains self-XSS risk plainly and never hides the source behind the copy action.
+The launcher extends the same cool light surface ladder into a calmer marketing page. Its signature interaction is a stateful code-launch strip, paired with a real product capture rather than a fabricated dashboard. The page explains self-XSS risk plainly and never hides the source behind the copy action.
