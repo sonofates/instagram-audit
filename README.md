@@ -4,6 +4,10 @@ A local-first, safety-focused TypeScript/React application for reviewing the acc
 
 **Public launcher:** [sonofates.github.io/instagram-audit](https://sonofates.github.io/instagram-audit/). It provides a beginner-friendly four-step console guide, reviewed copyable launcher code, automatic Turkish/English selection, and the project’s safety boundaries.
 
+[![Following Audit scan interface with profile photos](docs/screenshots/desktop-activity-light.jpg)](https://sonofates.github.io/instagram-audit/)
+
+_Local preview with synthetic accounts. Click the image to open the public launcher._
+
 The project was rebuilt from behavioral requirements rather than from bundled source. It intentionally treats unknown relationship data as **unknown**, stops on Instagram protection signals, and never reports an unfollow as successful unless the response explicitly confirms both `status: "ok"` and `friendship_status.following: false`.
 
 > **Important:** Instagram’s private web APIs can change without notice. Automated actions may violate Instagram policies or trigger challenges, rate limits, temporary blocks, or account restrictions regardless of request pacing. This tool cannot guarantee account safety.
