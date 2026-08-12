@@ -1,6 +1,6 @@
 :host {
   color-scheme: light;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', 'Arial Nova', sans-serif;
   font-synthesis: none;
   --canvas: #eef0f7;
   --surface-1: #fbfcff;
@@ -600,12 +600,35 @@ select:disabled {
   align-items: center;
   gap: 12px;
   min-width: 0;
+}
+.select-control {
+  display: grid;
+  flex: none;
+  place-items: center;
   cursor: pointer;
 }
-.user-select input {
+.select-control input {
   flex: none;
   width: 16px;
   height: 16px;
+}
+.profile-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.profile-link:hover .identity strong {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.profile-link:hover .avatar {
+  border-color: var(--accent);
 }
 .avatar {
   display: grid;
@@ -620,6 +643,9 @@ select:disabled {
   background: linear-gradient(145deg, #e3e6f2, #f8f9fd);
   font-size: 12px;
   font-weight: 700;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 .avatar img,
 .demo-avatar {
@@ -1093,6 +1119,9 @@ select:disabled {
     grid-template-columns: minmax(0, 1fr) 36px;
     gap: 10px;
     padding: 12px 4px;
+  }
+  .profile-link {
+    gap: 10px;
   }
   .relationship {
     grid-column: 1;

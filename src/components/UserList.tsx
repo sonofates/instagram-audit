@@ -79,23 +79,33 @@ export function UserList({
         const selected = selectedIds.has(user.id);
         return (
           <li key={user.id} data-selected={selected}>
-            <label className="user-select">
-              <input
-                type="checkbox"
-                checked={selected}
-                disabled={!eligible}
-                onChange={() => onToggle(user)}
-                aria-label={`Select ${user.username}`}
-              />
-              <ProfileAvatar user={user} />
-              <span className="identity">
-                <strong>
-                  @{user.username}
-                  {user.isVerified && <BadgeCheck size={14} aria-label="Verified" />}
-                </strong>
-                <span>{user.fullName || 'Name unavailable'}</span>
-              </span>
-            </label>
+            <div className="user-select">
+              <label className="select-control">
+                <input
+                  type="checkbox"
+                  checked={selected}
+                  disabled={!eligible}
+                  onChange={() => onToggle(user)}
+                  aria-label={`Select ${user.username}`}
+                />
+              </label>
+              <a
+                className="profile-link"
+                href={`https://www.instagram.com/${encodeURIComponent(user.username)}/`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open @${user.username} on Instagram`}
+              >
+                <ProfileAvatar user={user} />
+                <span className="identity">
+                  <strong>
+                    @{user.username}
+                    {user.isVerified && <BadgeCheck size={14} aria-label="Verified" />}
+                  </strong>
+                  <span>{user.fullName || 'Name unavailable'}</span>
+                </span>
+              </a>
+            </div>
             <span className={`relationship ${user.relationship}`}>
               {user.relationship === 'not_following_you'
                 ? 'Not following you'

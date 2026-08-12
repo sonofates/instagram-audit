@@ -41,4 +41,14 @@ describe('UserList profile photos', () => {
     expect(screen.queryByRole('img', { name: 'user2 profile photo' })).not.toBeInTheDocument();
     expect(screen.getByText('P2')).toBeInTheDocument();
   });
+
+  it('links the profile photo and username to the Instagram profile', () => {
+    render(<UserList {...baseProps} users={[user('3', 'not_following_you')]} />);
+
+    const profileLink = screen.getByRole('link', { name: 'Open @user3 on Instagram' });
+    expect(profileLink).toHaveAttribute('href', 'https://www.instagram.com/user3/');
+    expect(profileLink).toHaveAttribute('target', '_blank');
+    fireEvent.click(profileLink);
+    expect(baseProps.onToggle).not.toHaveBeenCalled();
+  });
 });
